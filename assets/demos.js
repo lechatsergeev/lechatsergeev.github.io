@@ -169,7 +169,7 @@
       var me = el("div", "msg me"); me.textContent = text; log.appendChild(me);
       var bot = el("div", "msg bot"); bot.textContent = reply(text);
       if (mode === "before" && !/^Записал|^График/.test(bot.textContent) && /₽/.test(bot.textContent)) bot.classList.add("bad-msg");
-      setTimeout(function () { log.appendChild(bot); log.scrollTop = log.scrollHeight; }, 280);
+      log.appendChild(bot);
       log.scrollTop = log.scrollHeight;
     }
     segment(root, function (v) {
@@ -191,7 +191,11 @@
       buttons.forEach(function (b) { var x = el("button", "", esc(b[0])); x.type = "button"; x.onclick = function () { b[1](x); }; kb.appendChild(x); });
       bot.appendChild(kb);
     }
-    setTimeout(function () { log.appendChild(bot); log.scrollTop = log.scrollHeight; }, delay == null ? 300 : delay);
+    var pending = document.createComment("reply");
+    log.appendChild(pending);
+    setTimeout(function () {
+      if (pending.parentNode === log) { pending.replaceWith(bot); log.scrollTop = log.scrollHeight; }
+    }, delay == null ? 300 : delay);
     return bot;
   }
   function meSay(log, text) { var me = el("div", "msg me"); me.textContent = text; log.appendChild(me); log.scrollTop = log.scrollHeight; }
@@ -206,7 +210,9 @@
     function answer(text) {
       var t = text.toLowerCase().trim();
       if (/^(нет|пожеланий нет|без выходных|не нужно|не надо|ничего|пропустить)[.!]?$/.test(t)) {
-        saved = []; return botSay(log, "График на 16–30 ноября. Выходные не выбраны, их расставит программа.", [["Изменить", function () { ask(true); }]]);
+        saved = [];
+        root.dispatchEvent(new CustomEvent("dayoff", { detail: [], bubbles: true }));
+        return botSay(log, "График на 16–30 ноября. Выходные не выбраны, их расставит программа.", [["Изменить", function () { ask(true); }]]);
       }
       var pattern = (t.match(/\b\d\/\d\b/) || [])[0];
       var nums = (t.replace(/\d\/\d/g, " ").match(/\b\d{1,2}\b/g) || []).map(Number);
@@ -298,10 +304,12 @@
       var kb = (v.buttons || []).map(function (b) { return [b[0], function (btn) {
         btn.parentNode.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
         meSay(log, b[0]); botSay(log, b[1]); }]; });
-      if (v.second) { botSay(log, v.text, null, 250); botSay(log, v.second, kb, 600); }
-      else botSay(log, v.text, kb, 250);
+      var goals = { sep: "Первый шаг — попробовать записать чаевые.", oct: "Можно выбрать чаевые или график.", oct7: "Начать можно с суммы или фото графика.", now: "Бот объясняет, где искать опубликованные смены." };
+      $(root, ".onboard-goal").textContent = goals[k];
+      if (v.second) botSay(log, v.text, null, 0);
+      botSay(log, v.second || v.text, kb, 0);
     }
-    segment(root, show); show("sep");
+    segment(root, show); show("now");
   }
 
   /* ---------- Демо: подключение календаря — пять шагов и одна кнопка ---------- */
@@ -321,7 +329,7 @@
       if (i >= list.length) {
         stage.innerHTML = '<div class="st-done">✓ Смены в «Календаре»</div><button type="button" class="st-again">Ещё раз</button>';
         stage.querySelector(".st-again").onclick = function () { i = 0; draw(); };
-        count.textContent = (mode === "old" ? 5 : 1) + (mode === "old" ? " шагов" : " нажатие");
+        count.textContent = mode === "old" ? "5 шагов" : "2 шага";
         return;
       }
       var s = list[i];
@@ -341,7 +349,7 @@
       rows.forEach(function (r) { r.classList.remove("hl-name", "hl-num"); });
       if (read) {
         rows[2].classList.add("hl-name"); rows[3].classList.add("hl-num");
-        out.innerHTML = '<div class="msg bot">Нашёл тебя в отчёте:\nВика · вино 14 · коктейли 9 · открытки 2\n\nВсё верно?</div>';
+        out.innerHTML = '<div class="msg bot">Нашёл тебя в отчёте:\nВика · вино 14 · коктейли 9 · открытки 2\n\nВсё верно?</div><p>Имя Вики взято из третьей строки, а показатели Гоши — из четвёртой.</p>';
         btn.textContent = "Сбросить";
       } else { out.innerHTML = ""; btn.textContent = "Прочитать фото"; }
     };
@@ -515,11 +523,11 @@
       var p = people[+c.dataset.r], iso = c.dataset.day;
       if (G.works(G.parse(p.cells[iso]))) { delete p.cells[iso]; detail.textContent = p.name + " · " + G.dayName(iso) + " · снята со смены"; }
       else { p.cells[iso] = "12"; detail.textContent = p.name + " · " + G.dayName(iso) + " · поставлена с 12" + (p.off.indexOf(iso) >= 0 ? " вместо выходного" : ""); }
-      draw(); if (published) pub.disabled = false;
+      draw(); if (published !== null) pub.disabled = false;
     });
     pub.addEventListener("click", function () {
       var now = mineList().join("\n");
-      if (!published) botSay(log, "Опубликован график на 16–30 ноября.\n\nТвои смены:\n" + now, null, 400);
+      if (published === null) botSay(log, "Опубликован график на 16–30 ноября.\n\nТвои смены:\n" + now, null, 400);
       else if (published !== now) botSay(log, "В графике на 16–30 ноября изменились твои смены.\n\nТвои смены:\n" + now, null, 400);
       else { var h = el("div", "msg hint", "Опубликовано снова. Смены Вики не изменились — ей бот не пишет"); log.appendChild(h); log.scrollTop = log.scrollHeight; }
       published = now; pub.textContent = "Опубликовать изменения"; pub.disabled = true;
@@ -639,7 +647,7 @@
     var type = "single", from = null, to = null;
     var grid = $(root, ".slot-grid"), box = $(root, ".price-box");
     grid.innerHTML = hours.map(function (h, i) {
-      return '<button type="button" class="slot" style="--load:' + COLORS[load[i]] + '" data-i="' + i + '">' + String(h).padStart(2, "0") + ":00</button>";
+      return '<button type="button" class="slot" style="--load:' + COLORS[load[i]] + '" aria-label="' + (gone[i] ? "Вернуть" : "Убрать") + " — " + r[0] + '" data-i="' + i + '">' + String(h).padStart(2, "0") + ":00</button>";
     }).join("");
     grid.addEventListener("click", function (e) {
       var b = e.target.closest(".slot"); if (!b) return;
@@ -680,7 +688,7 @@
       DAYS.forEach(function (d, i) {
         var on = row[i] === "С", single = !on && row[i - 1] === "С" && row[i + 1] === "С";
         if (single) lone++;
-        html += '<div class="rest-d' + (on ? " on" : "") + (single ? " lone" : "") + '"><b>' + d + "</b><i>" + (on ? "11" : single ? "1 день" : "") + "</i></div>";
+        html += '<div class="rest-d' + (on ? " on" : "") + (single ? " lone" : "") + '"><b>' + d + "</b><i>" + (on ? "с 11" : single ? "1 день" : "") + "</i></div>";
       });
       out.innerHTML = html + '</div><p class="rest-count">Одиночных выходных у Вики: <b>' + lone + "</b></p>";
     }
@@ -696,7 +704,7 @@
       var h = '<table class="trash"><thead><tr><th></th><th>пн<b>23</b></th><th>вт<b>24</b></th><th>ср<b>25</b></th><th>чт<b>26</b></th><th>пт<b>27</b></th><th></th></tr></thead><tbody>';
       ROWS.forEach(function (r, i) {
         h += '<tr class="' + (gone[i] ? "gone" : "") + '"><td class="nm">' + r[0] + "</td>" + r[1].map(function (c) { return "<td>" + c + "</td>"; }).join("") +
-          '<td class="act"><button type="button" data-i="' + i + '">' + (gone[i] ? "Вернуть" : "×") + "</button></td></tr>";
+          '<td class="act"><button type="button" aria-label="' + (gone[i] ? "Вернуть" : "Убрать") + " — " + r[0] + '" data-i="' + i + '">' + (gone[i] ? "Вернуть" : "×") + "</button></td></tr>";
       });
       var any = Object.keys(gone).filter(function (k) { return gone[k]; }).length;
       out.innerHTML = h + "</tbody></table>" + '<p class="trash-note">' + (any ? "Убранные остаются серыми со сменами. Вернуть можно до 30 ноября." : "Нажми ×, чтобы убрать человека из черновика.") + "</p>";
@@ -729,8 +737,9 @@
       log.innerHTML = '<div class="msg hint">Вике, у которой 25-го выходной</div>';
       botSay(log, "Новости: в твой выходной тренинг. Ты должен идти ☠️\n" + SESSION + ", ведёт Марина", [["Записаться: 25.11 Вина Италии", function (b) {
         b.disabled = true;
-        log.appendChild(el("div", "msg hint", "Таблица открылась на свободной строке занятия. Вика вписала себя."));
-        setTimeout(function () { log.appendChild(el("div", "msg hint", "24 ноября, 18:00 · менеджеру"));
+        log.appendChild(el("div", "msg hint", "Открылась таблица со свободной строкой. В этом примере Вика сама вписывает туда своё имя."));
+        setTimeout(function () { if (!b.isConnected || chat.style.display === "none") return;
+          log.appendChild(el("div", "msg hint", "24 ноября, 18:00 · менеджеру"));
           botSay(log, "Тренинг завтра: " + SESSION + ".\nЗаписались: Вика.\nБыл выходной, но не записались: Боря, Ева.", [["Сначала", function () { after(); }]], 200); }, 700);
       }]], 0);
     }
@@ -756,7 +765,8 @@
     }
     function showCard(d) { var m = el("div", "msg bot", card(d)); setTimeout(function () { log.appendChild(m); log.scrollTop = log.scrollHeight; }, 280); }
     function answer(text) {
-      var q = norm(text).filter(function (w) { return w !== "без"; });
+      var q = norm(text);
+      if (q.indexOf("без") >= 0) return botSay(log, "Я могу показать указанные в карточке аллергены или найти блюда с ингредиентом. Для проверки блюда напиши его название.");
       // По названию — с окончаниями и опечатками в конце слова.
       var named = MENU.filter(function (d) { var n = norm(d.name); return q.length && q.every(function (w) { return n.some(function (x) { return x.indexOf(stem(w)) === 0; }); }); });
       if (named.length === 1) return showCard(named[0]);
@@ -765,7 +775,7 @@
       function same(w, x) { if (w === x) return true; var n = 0; while (n < w.length && n < x.length && w[n] === x[n]) n++; return n >= Math.max(4, Math.min(w.length, x.length) - 2); }
       var inside = MENU.filter(function (d) { var all = norm(d.comp.concat(d.allergens).join(" ")); return q.length && q.every(function (w) { return all.some(function (x) { return same(w, x); }); }); });
       if (inside.length) {
-        var title = "Где есть «" + q.join(" ") + "» (по подсказкам):" + (norm(text).indexOf("без") >= 0 ? "\nПро остальные блюда спроси по названию — я покажу их аллергены." : "");
+        var title = "Где есть «" + q.join(" ") + "» (по подсказкам):";
         return botSay(log, title, inside.map(function (d) { return [d.name + " · " + d.weight, function () { showCard(d); }]; }));
       }
       botSay(log, "Не нашёл такого в меню. Напиши название блюда или продукт, например «лук».");

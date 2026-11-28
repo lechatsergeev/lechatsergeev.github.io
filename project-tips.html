@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demos/schedule/schedule.css?v=25">
+<link rel="stylesheet" href="demos/schedule/schedule.css?v=27">
 <link rel="stylesheet" href="assets/site.css?v=32">
 </head>
 <body>
@@ -42,7 +42,7 @@
       <p>Так график выглядит у официанта. Своя строка первой: график открывают, чтобы узнать свои смены, а не чужие. Под волнистой линией — вся команда.</p>
       <div class="demo reveal">
         <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/schedule/?v=25" title="Вкладка «График» мини-приложения на выдуманных данных" loading="lazy"></iframe></div></div>
+          <div class="live-phone iphone"><div class="screen"><iframe src="demos/schedule/?v=27" title="Вкладка «График» мини-приложения на выдуманных данных" loading="lazy"></iframe></div></div>
         </div>
         <p class="demo-note">Настоящая вкладка из бота. Имена выдуманные.</p>
       </div>
@@ -50,10 +50,10 @@
     </section>
     <section>
       <h2>Календарь</h2>
-      <p>Я посмотрел, как коллега подключает смены к календарю iPhone. Вышло пять шагов, теперь — одна кнопка.</p>
+      <p>Я посмотрел, как коллега подключает смены к календарю iPhone. Раньше до подключения требовалось пять шагов. Теперь достаточно нажать кнопку в боте и подтвердить подписку на iPhone.</p>
       <div class="cal-sum reveal">
         <div><b>Было · 5 шагов</b><span>кнопка → ещё кнопка → инструкция в браузере → ссылка в тексте → добавить события</span></div>
-        <div><b>Стало · 1 кнопка</b><span>«Подключить iPhone» → «Подписаться»</span></div>
+        <div><b>Стало · 2 шага</b><span>«Подключить iPhone» → «Подписаться»</span></div>
       </div>
       <div class="demo reveal" data-demo="steps">
         <div class="demo-box bot-skin">
@@ -95,20 +95,20 @@
         <div class="demo-box bot-skin">
           <div class="flow-site">
             <div class="flow-bar"><b>16–30 ноября</b><span class="flow-note"></span><button type="button" class="flow-pub">Опубликовать</button></div>
-            <div class="sg flow-sheet"><div class="sg-scroll"><table class="flow-grid"></table></div><p class="sg-detail flow-detail">Нажми на клетку, чтобы поставить или снять смену</p></div>
+            <div class="sg flow-sheet"><div class="sg-scroll"><table class="flow-grid"></table></div><p class="sg-detail flow-detail">Нажми на время смены в строке Вики, чтобы снять её с этой смены. Затем опубликуй график.</p></div>
           </div>
           <h3 class="flow-h" style="margin:22px 0 10px">3 · Вика получает смены</h3>
           <div class="chat flow-chat"><div class="chat-log" aria-live="polite"></div></div>
         </div>
-        <p class="demo-note">Черновик, а не готовый график: менеджер знает то, чего нет в правилах. Бот пишет только тем, чьи смены изменились.</p>
+        <p class="demo-note">Теперь измени смену коллеги и опубликуй график ещё раз. Проверь, получит ли Вика сообщение.</p>
       </div>
     </section>
     <section>
       <h2>Выходные в календаре</h2>
-      <p>Нажал на день — обязательный выходной, ещё раз — желательный, ещё раз — удобные часы.</p>
+      <p>Попробуй указать, что 1 декабря можешь работать с 9 до 17. Нажимай на дату, чтобы перебрать обязательный выходной, желательный и часы. Затем нажми «Сохранить».</p>
       <div class="demo reveal">
         <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/days-off/?v=3" title="Календарь выходных из мини-приложения, сбор на 1–15 декабря" loading="lazy"></iframe></div></div>
+          <div class="live-phone iphone"><div class="screen"><iframe src="demos/days-off/?v=4" title="Календарь выходных из мини-приложения, сбор на 1–15 декабря" loading="lazy"></iframe></div></div>
         </div>
         <p class="demo-note">Цвета — как в графике у менеджера, поэтому просьба выглядит одинаково у обоих. «Сохранить» здесь ничего не отправляет.</p>
       </div>
@@ -172,7 +172,7 @@
               <button type="submit">Отправить</button>
             </form>
           </div>
-          <div class="chips"><button type="button">щёчки</button><button type="button">лук</button><button type="button">без глютена</button></div>
+          <div class="chips"><button type="button">щёчки</button><button type="button">лук</button><button type="button">глютен</button></div>
         </div>
         <p class="demo-note">Блюда выдуманные, в боте карточка приходит с фото. По названию бот прощает опечатки, по составу ищет строго.</p>
       </div>
@@ -180,7 +180,7 @@
     </section>
     <section>
       <h2>С чего началось: чаевые</h2>
-      <p>В одной руке поднос, поэтому запись — одно сообщение.</p>
+      <p>В одной руке поднос, поэтому запись — одно сообщение. В примере уже есть 500 ₽. Добавь «стол 12 чай 700» и проверь итог.</p>
       <div class="demo reveal" data-demo="chat">
         <div class="demo-box bot-skin">
           <div class="chat">
@@ -204,14 +204,14 @@
         <div class="demo-box bot-skin">
           <div class="live-phone iphone"><div class="screen"><iframe src="demos/bot/" title="Мини-приложение бота, версия июля, данные выдуманные" loading="lazy"></iframe></div></div>
         </div>
-        <p class="demo-note">Приложение в июльской версии. Листай месяцы, открывай дни.</p>
+        <p class="demo-note">Июльская версия. Найди день с заработком и открой его, чтобы посмотреть записи.</p>
       </div>
       <p>Так приложение выглядит сейчас. Самая крупная цифра — часы: многим важнее посчитать часы, чем чай.</p>
       <div class="demo reveal">
         <div class="demo-box bot-skin">
           <div class="live-phone iphone"><div class="screen"><iframe src="demos/money/?v=3" title="Мини-приложение бота сейчас: вкладки «Деньги» и «График», данные выдуманные" loading="lazy"></iframe></div></div>
         </div>
-        <p class="demo-note">Нынешнее приложение, данные выдуманные. Период выбирается одной строкой, календарь не показывает заработок по дням.</p>
+        <p class="demo-note">Попробуй ту же задачу здесь. В календаре видны часы смены, а записи можно посмотреть, открыв день.</p>
       </div>
     </section>
     <section>
@@ -228,7 +228,7 @@
           </div>
           <div class="demo-out"></div>
         </div>
-        <p class="demo-note">С полуночи одна смена считается за две.</p>
+        <p class="demo-note">Сравни число смен. При границе в полночь получается две смены, при границе в шесть утра — одна.</p>
       </div>
     </section>
     <section>
@@ -238,15 +238,15 @@
         <div class="demo-box bot-skin">
           <div class="demo-top">
             <div class="seg" role="group" aria-label="Версия приветствия">
-              <button type="button" data-value="sep" aria-pressed="true">Сентябрь</button>
+              <button type="button" data-value="sep" aria-pressed="false">Сентябрь</button>
               <button type="button" data-value="oct" aria-pressed="false">4 октября</button>
               <button type="button" data-value="oct7" aria-pressed="false">7 октября</button>
-              <button type="button" data-value="now" aria-pressed="false">Сейчас</button>
+              <button type="button" data-value="now" aria-pressed="true">Сейчас</button>
             </div>
           </div>
           <div class="chat"><div class="chat-log" aria-live="polite"></div></div>
         </div>
-        <p class="demo-note">Дословно из истории бота.</p>
+        <p class="demo-note"><span class="onboard-goal"></span> Текст приветствия взят из истории бота.</p>
       </div>
     </section>
     <section>
@@ -320,7 +320,7 @@
             </div>
           </div>
           <div class="cmp">
-            <div class="cmp-row" data-min="0" data-max="8"><span>Нарушения правила прихода</span><div class="cmp-track">
+            <div class="cmp-row" data-min="0" data-max="8"><span>Ранний выход во вторую смену подряд</span><div class="cmp-track">
               <b class="bar m" data-a="0" data-b="7"><i>7</i></b><b class="bar p" data-a="0" data-b="0"><i>0</i></b></div></div>
             <div class="cmp-row" data-min="0" data-max="6"><span>Денежных дней на человека</span><div class="cmp-track">
               <b class="bar m" data-a="2" data-b="5"><i>2–5</i></b><b class="bar p" data-a="3" data-b="4"><i>3–4</i></b></div></div>
@@ -329,7 +329,7 @@
             <div class="cmp-legend"><span><i style="background:#c9533d"></i>вручную</span><span><i style="background:#111"></i>черновик</span></div>
           </div>
         </div>
-        <p class="demo-note">Отдельная проверка распределения смен. Время менеджера не измерялось.</p>
+        <p class="demo-note">В ручном графике семь раз во вторую смену подряд приходилось выходить раньше, чем накануне. В черновике таких случаев было ноль.</p>
       </div>
       <p>Сколько времени это экономит менеджеру, не знаем: замера не было. Как коллеги находят график, проверим на их телефонах.</p>
     </section>
@@ -350,7 +350,7 @@
         <p class="demo-note">Каждая точка — человек. Имён и сумм аналитика не хранит.</p>
       </div>
       <p>К графику возвращаются, к чаевым — почти нет. Гипотеза: привычку создаёт график, а не деньги, и от напоминания о смене часть коллег дойдёт до чаевых.</p>
-      <p>Первый шаг — строка о чаевых в вечернем сообщении:</p>
+      <p>Пример вечернего сообщения в Telegram. К вопросу о времени ухода я добавил подсказку о чаевых.</p>
       <div class="demo reveal" data-demo="evening">
         <div class="demo-box bot-skin">
           <div class="chat">
@@ -392,7 +392,7 @@
 
 </div>
 <script src="demos/schedule/schedule-grid.js?v=26"></script>
-<script src="assets/demos.js?v=34"></script>
+<script src="assets/demos.js?v=35"></script>
 <script src="analytics.js?v=24"></script>
 </body>
 </html>

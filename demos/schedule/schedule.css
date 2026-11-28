@@ -5,7 +5,7 @@
 .sg{--sg-bg:#f3f2ee;--sg-surface:#fff;--sg-ink:#172126;--sg-muted:#5d676c;--sg-line:#e3e1db;--sg-soft:#ebe9e3;
   --sg-off:#f6d9d6;--sg-off-ink:#a1261c;--sg-note:#fbe3a6;--sg-note-ink:#5a4300;--sg-warn:#9a5a00;
   font-family:Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--sg-ink);font-variant-numeric:tabular-nums}
-.sg [hidden]{display:none!important}
+.sg-land[hidden],.sg [hidden]{display:none!important}
 .sg-sheet{background:var(--sg-surface);border-radius:14px;overflow:hidden;width:fit-content;max-width:100%}
 .sg-scroll{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
 .sg-scroll::-webkit-scrollbar{height:8px}
