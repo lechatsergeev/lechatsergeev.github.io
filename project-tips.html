@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бот для официантов — Алексей Сергеев</title>
-<meta name="description" content="Кейс: телеграм-бот для официантов — чаевые, смены, выходные и график ресторана.">
+<title>Как мы составляем график ресторана в Telegram — Алексей Сергеев</title>
+<meta name="description" content="Как официанты передают пожелания, менеджер собирает смены и что пришлось изменить после первой публикации графика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,52 +25,25 @@
   <main class="case">
     <div class="case-head">
       <a class="back" href="./#work">← Все работы</a>
-      <h1>Бот для официантов</h1>
-      <p class="lede">12 ноября по этому боту вышел первый рабочий график ресторана на 11 человек. Каждый получил свои смены в Телеграме, а накануне вечером — напоминание.</p>
-      <p class="lede" style="margin-top:16px">Я официант. Летом бот считал только мои чаевые, и коллегам это было не нужно. Им нужен был график. Ниже — как бот вырос в инструмент для всего зала.</p>
+      <h1>Как мы составляем график ресторана в Telegram</h1>
+      <p class="lede">Я работаю официантом на Итальянской. 12 ноября менеджер впервые опубликовала через моего бота «На стаффе» рабочий график на 11 человек. Каждый получил в чат свои смены.</p>
       <dl class="meta">
-        <div><dt>Роль</dt><dd>Продукт, интерфейс, тексты, разговоры с коллегами</dd></div>
-        <div><dt>Сроки</dt><dd>Февраль 2026 — сейчас</dd></div>
-        <div><dt>Код</dt><dd>ИИ-агенты Codex и Claude Code; решения и приёмка мои</dd></div>
-        <div><dt>Масштаб</dt><dd>1 ресторан, 11 человек в графике</dd></div>
-        <div><dt>Статус</dt><dd>Первый график опубликован 12 ноября</dd></div>
+        <div><dt>Моя роль</dt><dd>Разговоры с коллегами, правила сборки, сценарии, тексты и приёмка</dd></div>
+        <div><dt>Разработка</dt><dd>С помощью Codex и Claude Code</dd></div>
+        <div><dt>Пилот</dt><dd>Один ресторан. Наблюдения по 28 ноября 2026 года</dd></div>
       </dl>
     </div>
 
     <section>
-      <h2>График</h2>
-      <p>Так график выглядит у официанта. Своя строка первой: график открывают, чтобы узнать свои смены, а не чужие. Под волнистой линией — вся команда.</p>
-      <div class="demo reveal">
-        <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/schedule/?v=25" title="Вкладка «График» мини-приложения на выдуманных данных" loading="lazy"></iframe></div></div>
-        </div>
-        <p class="demo-note">Настоящая вкладка из бота. Имена выдуманные.</p>
-      </div>
-      <p>Раньше менеджер собирала график по вечерам: пожелания в разных чатах, обмены теряются в переписке. Правила я записал со слов коллег: смена двенадцать часов, в будни пятеро, в выходные шестеро, закрывают трое.</p>
+      <h2>До публикации графика</h2>
+      <p>Я сделал бота для себя, чтобы после смены записывать чаевые одним сообщением. У менеджера была другая вечерняя работа. Пожелания о выходных приходили в разные чаты, а договорённости об обменах терялись в переписке. К моменту публикации ей нужно было свести эти договорённости в одну таблицу.</p>
+      <p>Мы с коллегами разобрали, как устроена смена. Например, вечером в зале должны остаться трое на закрытие. А если у официанта две смены подряд, во второй день он должен прийти не раньше, чем накануне. Я заложил эти правила в черновик. Менеджер могла поменять любую смену перед публикацией.</p>
     </section>
+
     <section>
-      <h2>Календарь</h2>
-      <p>Я посмотрел, как коллега подключает смены к календарю iPhone. Вышло пять шагов, теперь — одна кнопка.</p>
-      <div class="cal-sum reveal">
-        <div><b>Было · 5 шагов</b><span>кнопка → ещё кнопка → инструкция в браузере → ссылка в тексте → добавить события</span></div>
-        <div><b>Стало · 1 кнопка</b><span>«Подключить iPhone» → «Подписаться»</span></div>
-      </div>
-      <div class="demo reveal" data-demo="steps">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <div class="seg" role="group" aria-label="Путь">
-              <button type="button" data-value="old" aria-pressed="true">Было</button>
-              <button type="button" data-value="new" aria-pressed="false">Стало</button>
-            </div>
-          </div>
-          <div class="steps-wrap"><div class="steps-stage"></div><p class="steps-count"></p></div>
-        </div>
-        <p class="demo-note">Пройди оба пути. В календарь попадают смены, деньги — никогда.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Один процесс с двух сторон</h2>
-      <p>У официанта и менеджера разные задачи в одном графике. Три экрана ниже связаны: что напишет Вика, увидит менеджер, а что опубликует менеджер, получит Вика.</p>
+      <h2>От просьбы о выходном до сообщения о сменах</h2>
+      <p>8 ноября, когда мы позвали коллег в бота, кто-то написал «Нужны выходные 17, 19». Бот записал расход 17 ₽ и чаевые 19 ₽. Мы исправили ошибку в тот же день. Для официанта эти числа были датами, потому что разговор шёл о графике.</p>
+      <p>В демо можно пройти тот ноябрьский путь с обеих сторон. Отправь даты от имени Вики, посмотри, где они появились у менеджера, и опубликуй график. Имена и смены в примере вымышлены.</p>
       <h3 class="flow-h">1 · Вика просит выходные</h3>
       <div class="demo reveal" data-demo="dayoff">
         <div class="demo-box bot-skin">
@@ -88,7 +61,7 @@
             <button type="button">3, 5</button>
           </div>
         </div>
-        <p class="demo-note">До трёх — предел, а не норма: попросила два — третий программа не добавит.</p>
+        <p class="demo-note">В первой версии официанты отвечали в чате. Теперь пожелания можно отметить в календаре.</p>
       </div>
       <h3 class="flow-h">2 · Менеджер правит черновик</h3>
       <div class="demo reveal" data-demo="flow">
@@ -100,215 +73,21 @@
           <h3 class="flow-h" style="margin:22px 0 10px">3 · Вика получает смены</h3>
           <div class="chat flow-chat"><div class="chat-log" aria-live="polite"></div></div>
         </div>
-        <p class="demo-note">Черновик, а не готовый график: менеджер знает то, чего нет в правилах. Бот пишет только тем, чьи смены изменились.</p>
+        <p class="demo-note">Попробуй изменить смену коллеги и опубликовать ещё раз. Если смены Вики остались прежними, нового сообщения у неё не появится.</p>
       </div>
     </section>
+
     <section>
-      <h2>Выходные в календаре</h2>
-      <p>Нажал на день — обязательный выходной, ещё раз — желательный, ещё раз — удобные часы.</p>
-      <div class="demo reveal">
-        <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/days-off/?v=3" title="Календарь выходных из мини-приложения, сбор на 1–15 декабря" loading="lazy"></iframe></div></div>
-        </div>
-        <p class="demo-note">Цвета — как в графике у менеджера, поэтому просьба выглядит одинаково у обоих. «Сохранить» здесь ничего не отправляет.</p>
-      </div>
+      <h2>Что случилось при пересборке</h2>
+      <p>Когда менеджер сама составляла очередной график, она прислала мне два замечания. Программа могла назначить смену на день, который человек отметил выходным. А когда менеджер вручную снимала человека со смены и запускала сборку заново, день так и мог остаться недоукомплектованным.</p>
+      <p>Пустая клетка говорит, что этот официант в смену не выйдет. По ней нельзя понять, нужно ли искать замену. Иногда менеджеру нужен другой человек, иногда она решает, что на эту дату хватит меньшей команды.</p>
+      <p>Я дал менеджеру возможность отдельно утвердить, сколько человек нужно на конкретную дату. Допустим, она выбрала шесть. При пересборке программа может подобрать других шестерых, сохраняя запрошенные выходные. Если доступны только пятеро, менеджер увидит недобор и сама решит, с кем договориться. Когда все шесть мест заполнены, утверждённое число подсвечивается зелёным.</p>
+      <p class="demo-note">Такое поведение проверено на тестовом графике. Как менеджер воспользуется им при следующей сборке, ещё предстоит увидеть.</p>
     </section>
+
     <section>
-      <h2>Один выходной — не отдых</h2>
-      <p>«Смена — выходной — смена» проходит по правилам, но за день не отдохнёшь. Программа такого избегает.</p>
-      <div class="demo reveal" data-demo="rest">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <span class="demo-badge">Вика, 16–30 ноября</span>
-            <div class="seg" role="group" aria-label="Версия черновика">
-              <button type="button" data-value="before" aria-pressed="true">Было</button>
-              <button type="button" data-value="after" aria-pressed="false">Стало</button>
-            </div>
-          </div>
-          <div class="demo-out"></div>
-        </div>
-        <p class="demo-note">У всей команды на пробном графике — 9–14 одиночных выходных вместо 27–29. Совсем без них нельзя: в пятницу и выходные нужен шестой человек.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Удалить можно, потерять нельзя</h2>
-      <p>Промахнуться кнопкой легко, а собирать график заново долго. Поэтому убранный человек не исчезает.</p>
-      <div class="demo reveal" data-demo="trash">
-        <div class="demo-box bot-skin"><div class="demo-out"></div></div>
-        <p class="demo-note">Удалённый черновик тоже неделю лежит в корзине.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Тренинги</h2>
-      <p>Тренинги назначают на месяц вперёд в общей таблице, а ходят на них в свой выходной.</p>
-      <div class="cal-sum reveal">
-        <div><b>Было · 4 шага</b><span>таблица тренингов → свой график → сверить дни → вписать себя в таблицу</span></div>
-        <div><b>Стало · 1 кнопка</b><span>приглашение на день, когда выходной → «Записаться»</span></div>
-      </div>
-      <div class="demo reveal" data-demo="train">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <div class="seg" role="group" aria-label="Как записаться">
-              <button type="button" data-value="old" aria-pressed="true">Было</button>
-              <button type="button" data-value="new" aria-pressed="false">Стало</button>
-            </div>
-          </div>
-          <div class="demo-out"></div>
-          <div class="chat"><div class="chat-log" aria-live="polite"></div></div>
-        </div>
-        <p class="demo-note">Таблица и тренинги выдуманные. Текст приглашения написал менеджер.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Меню</h2>
-      <p>Ответ на «есть ли в соусе лук» лежал в PDF на Гугл-диске — без поиска, а с VPN диск не открывается. Теперь можно спросить бота.</p>
-      <div class="demo reveal" data-demo="menu">
-        <div class="demo-box bot-skin">
-          <div class="chat">
-            <div class="chat-log" aria-live="polite"></div>
-            <form class="chat-form">
-              <label class="sr-only" for="menu-input">Сообщение боту</label>
-              <input id="menu-input" autocomplete="off" placeholder="щёчки">
-              <button type="submit">Отправить</button>
-            </form>
-          </div>
-          <div class="chips"><button type="button">щёчки</button><button type="button">лук</button><button type="button">без глютена</button></div>
-        </div>
-        <p class="demo-note">Блюда выдуманные, в боте карточка приходит с фото. По названию бот прощает опечатки, по составу ищет строго.</p>
-      </div>
-      <p>Коллегам поиск откроется, когда я проверю аллергены во всех 217 карточках.</p>
-    </section>
-    <section>
-      <h2>С чего началось: чаевые</h2>
-      <p>В одной руке поднос, поэтому запись — одно сообщение.</p>
-      <div class="demo reveal" data-demo="chat">
-        <div class="demo-box bot-skin">
-          <div class="chat">
-            <div class="chat-log" aria-live="polite"></div>
-            <form class="chat-form">
-              <label class="sr-only" for="chat-input">Сообщение боту</label>
-              <input id="chat-input" autocomplete="off" placeholder="чай 500">
-              <button type="submit">Отправить</button>
-            </form>
-          </div>
-          <div class="chips">
-            <button type="button">стол 12 чай 700</button>
-            <button type="button">чай 1,5к на карту</button>
-            <button type="button">такси 450</button>
-          </div>
-        </div>
-        <p class="demo-note">Правила разбора из кода бота. Номер стола — не сумма.</p>
-      </div>
-      <p>Деньги видны в приложении внутри бота. Чаевые на карту туда попадают пересылкой уведомления банка.</p>
-      <div class="demo reveal">
-        <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/bot/" title="Мини-приложение бота, версия июля, данные выдуманные" loading="lazy"></iframe></div></div>
-        </div>
-        <p class="demo-note">Приложение в июльской версии. Листай месяцы, открывай дни.</p>
-      </div>
-      <p>Так приложение выглядит сейчас. Самая крупная цифра — часы: многим важнее посчитать часы, чем чай.</p>
-      <div class="demo reveal">
-        <div class="demo-box bot-skin">
-          <div class="live-phone iphone"><div class="screen"><iframe src="demos/money/?v=3" title="Мини-приложение бота сейчас: вкладки «Деньги» и «График», данные выдуманные" loading="lazy"></iframe></div></div>
-        </div>
-        <p class="demo-note">Нынешнее приложение, данные выдуманные. Период выбирается одной строкой, календарь не показывает заработок по дням.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Смена после полуночи</h2>
-      <p>Смена кончается в два ночи. С полуночи бот разрезал её надвое, поэтому сутки в нём начинаются в шесть утра.</p>
-      <div class="demo reveal" data-demo="night">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <span class="demo-badge">Смена 12 сентября, 22:00–01:30</span>
-            <div class="seg" role="group" aria-label="Когда начинаются сутки">
-              <button type="button" data-value="0" aria-pressed="true">С 00:00</button>
-              <button type="button" data-value="6" aria-pressed="false">С 06:00</button>
-            </div>
-          </div>
-          <div class="demo-out"></div>
-        </div>
-        <p class="demo-note">С полуночи одна смена считается за две.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Приветствие</h2>
-      <p>Коллеги не понимали, с чего начать. Приветствие переписывалось вместе с ботом: от благодарности тестировщикам к одному сообщению о том, где лежит график.</p>
-      <div class="demo reveal" data-demo="onboard">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <div class="seg" role="group" aria-label="Версия приветствия">
-              <button type="button" data-value="sep" aria-pressed="true">Сентябрь</button>
-              <button type="button" data-value="oct" aria-pressed="false">4 октября</button>
-              <button type="button" data-value="oct7" aria-pressed="false">7 октября</button>
-              <button type="button" data-value="now" aria-pressed="false">Сейчас</button>
-            </div>
-          </div>
-          <div class="chat"><div class="chat-log" aria-live="polite"></div></div>
-        </div>
-        <p class="demo-note">Дословно из истории бота.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Фото отчёта</h2>
-      <p>Отчёт о продажах приходит фотографией. Бот читал его нейросетью и путал строки.</p>
-      <div class="demo reveal" data-demo="photo">
-        <div class="demo-box bot-skin">
-          <div class="ph">
-            <div class="ph-photo">
-              <table class="ph-table">
-                <thead><tr><th>Сотрудник</th><th>Вино</th><th>Коктейли</th><th>Открытки</th></tr></thead>
-                <tbody>
-                  <tr><td>Аня</td><td>8</td><td>5</td><td>1</td></tr>
-                  <tr><td>Боря</td><td>11</td><td>3</td><td>0</td></tr>
-                  <tr><td>Вика</td><td>6</td><td>7</td><td>4</td></tr>
-                  <tr><td>Гоша</td><td>14</td><td>9</td><td>2</td></tr>
-                  <tr><td>Даша</td><td>9</td><td>4</td><td>3</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="ph-side">
-              <button type="button" class="ph-go">Прочитать фото</button>
-              <div class="ph-out" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
-        <p class="demo-note">Имя из одной строки, цифры из соседней. Отчёт выдуманный.</p>
-      </div>
-      <p>Ошибка в чужих деньгах хуже ручного ввода. 3 ноября от фото отказались.</p>
-    </section>
-    <section>
-      <h2>Запуск</h2>
-      <p>8 ноября в бота позвали весь ресторан. «Нужны выходные 17, 19» бот записал как расход 17 ₽ и чаевые 19 ₽.</p>
-      <div class="demo reveal" data-demo="wish">
-        <div class="demo-box bot-skin">
-          <div class="demo-top">
-            <div class="seg" role="group" aria-label="Версия бота">
-              <button type="button" data-value="before" aria-pressed="true">Утро 8 ноября</button>
-              <button type="button" data-value="after" aria-pressed="false">Вечер</button>
-            </div>
-          </div>
-          <div class="chat">
-            <div class="chat-log" aria-live="polite"></div>
-            <form class="chat-form">
-              <label class="sr-only" for="wish-input">Сообщение боту</label>
-              <input id="wish-input" autocomplete="off" placeholder="нужны выходные 17, 19">
-              <button type="submit">Отправить</button>
-            </form>
-          </div>
-          <div class="chips">
-            <button type="button">Желательные воскресенья а так мне 2/2 нравится</button>
-            <button type="button">чай 500</button>
-          </div>
-        </div>
-        <p class="demo-note">Первый ответ коллеги — кнопка под чатом.</p>
-      </div>
-      <p>Исправили в тот же день. С тех пор правило: прежде чем звать людей, пройти их путь самому.</p>
-    </section>
-    <section>
-      <h2>Результаты</h2>
-      <p>12 ноября менеджер опубликовала первый рабочий график. Перед этим многое поправила руками — разберём на следующем.</p>
-      <p>Пока сравнил первую половину ноября: график, который менеджер собрала сама, и черновик программы с теми же выходными.</p>
+      <h2>Как я проверял черновик</h2>
+      <p>Для сравнения я взял график, который менеджер составила вручную на 1–15 ноября. По тем же пожеланиям программа собрала свой вариант. Оба графика обеспечивали открытие и закрытие зала каждый день. В ручном семь раз получалось, что во вторую смену подряд человеку нужно прийти раньше. В черновике программы таких случаев не было.</p>
       <div class="demo reveal" data-demo="compare">
         <div class="demo-box bot-skin">
           <div class="demo-top">
@@ -329,45 +108,22 @@
             <div class="cmp-legend"><span><i style="background:#c9533d"></i>вручную</span><span><i style="background:#111"></i>черновик</span></div>
           </div>
         </div>
-        <p class="demo-note">Отдельная проверка распределения смен. Время менеджера не измерялось.</p>
+        <p class="demo-note">Сравнение двух вариантов на одну половину месяца. Часы в таблице — запланированная нагрузка официантов.</p>
       </div>
-      <p>Сколько времени это экономит менеджеру, не знаем: замера не было. Как коллеги находят график, проверим на их телефонах.</p>
     </section>
+
     <section>
-      <h2>Первые наблюдения</h2>
-      <p>Аналитика в боте знает, что человек открыл график или записал чаевые, но не видит ни сумм, ни заметок.</p>
+      <h2>Вернулись ли к графику</h2>
+      <p>После первой публикации 12 ноября менеджер снова прошла весь путь 28 ноября. Утром она запустила сборку, выбрала вариант и в 12:51 по Москве опубликовала график.</p>
+      <p>С 25 ноября до 13:32 28 ноября девять человек открывали график, всего 15 раз. За то же время девять человек ответили на сбор пожеланий. В выгрузке нет номера графика, поэтому связать эти ответы с конкретным периодом нельзя.</p>
+      <p>Сам график официант видит так. Первой идёт его строка, ниже — остальная команда. Можно узнать, когда твоя смена и кто работает с тобой.</p>
       <div class="demo reveal">
         <div class="demo-box bot-skin">
-          <div class="demo-top"><span class="demo-badge">15 октября — 13 ноября</span></div>
-          <div class="obs">
-            <div class="obs-row"><span>Пользовались ботом</span><b>13</b><div class="obs-dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="on" style="--d:5"></i><i class="on" style="--d:6"></i><i class="on" style="--d:7"></i><i class="on" style="--d:8"></i><i class="on" style="--d:9"></i><i class="on" style="--d:10"></i><i class="on" style="--d:11"></i><i class="on" style="--d:12"></i></div></div>
-            <div class="obs-row"><span>Смотрели график</span><b>7</b><div class="obs-dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="on" style="--d:5"></i><i class="on" style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i></div></div>
-            <div class="obs-row"><span>Возвращались к графику в три разных дня</span><b>5</b><div class="obs-dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i></div></div>
-            <div class="obs-row"><span>Записали чаевые</span><b>2</b><div class="obs-dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i></div></div>
-            <div class="obs-row"><span>Записали время ухода</span><b>1</b><div class="obs-dots" aria-hidden="true"><i class="on" style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i></div></div>
-          </div>
+          <div class="live-phone iphone"><div class="screen"><iframe src="demos/schedule/?v=25" title="Вкладка «График» мини-приложения на выдуманных данных" loading="lazy"></iframe></div></div>
         </div>
-        <p class="demo-note">Каждая точка — человек. Имён и сумм аналитика не хранит.</p>
+        <p class="demo-note">Настоящая вкладка из бота. Имена выдуманные.</p>
       </div>
-      <p>К графику возвращаются, к чаевым — почти нет. Гипотеза: привычку создаёт график, а не деньги, и от напоминания о смене часть коллег дойдёт до чаевых.</p>
-      <p>Первый шаг — строка о чаевых в вечернем сообщении:</p>
-      <div class="demo reveal" data-demo="evening">
-        <div class="demo-box bot-skin">
-          <div class="chat">
-            <div class="chat-log" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section>
-      <h2>Титры</h2>
-      <dl class="credits">
-        <dt>Продукт, интерфейс, тексты</dt><dd>Алексей Сергеев</dd>
-        <dt>Правила графика</dt><dd>коллеги ресторана</dd>
-        <dt>Итоговый график</dt><dd>менеджер ресторана</dd>
-        <dt>Код</dt><dd>ИИ-агенты Codex и Claude Code по моим решениям</dd>
-        <dt>Шрифты</dt><dd>Onest, Inter</dd>
-      </dl>
+      <p>Я пока не замерял, сколько времени у менеджера уходит на правки. При следующей сборке хочу посмотреть, как она разбирает день с недобором, какие смены правит вручную и сколько времени проходит до публикации.</p>
     </section>
 
     <a class="next" href="project-coffee.html">
