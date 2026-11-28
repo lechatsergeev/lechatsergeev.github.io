@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demos/schedule/schedule.css?v=27">
-<link rel="stylesheet" href="assets/site.css?v=32">
+<link rel="stylesheet" href="assets/site.css?v=33">
 </head>
 <body>
 <div class="wrap">
@@ -48,6 +48,27 @@
       </div>
       <p>Раньше менеджер собирала график по вечерам: пожелания в разных чатах, обмены теряются в переписке. Правила я записал со слов коллег: смена двенадцать часов, в будни пятеро, в выходные шестеро, закрывают трое.</p>
     </section>
+    <section class="vika-story" data-demo="flow">
+      <div class="vika-copy">
+        <h2>От просьбы о выходном до смен в Telegram</h2>
+        <h3>Вика просит выходной</h3>
+        <p>Попробуй взять Вике выходной на 17 ноября. Выбери дату и посмотри, что увидит менеджер. Имена и смены в примере вымышлены.</p>
+        <fieldset class="vika-days"><legend>Ноябрь · 16–30</legend></fieldset>
+        <p class="vika-status" role="status"></p>
+        <h3>Менеджер правит черновик</h3>
+        <p>Найди строку Вики. Нажми на время одной из её смен, чтобы снять её с этой смены, и опубликуй результат.</p>
+      </div>
+      <div class="sg flow-sheet"><div class="sg-scroll"><table class="flow-grid" aria-label="Черновик графика на 16–30 ноября"></table></div></div>
+      <div class="vika-copy">
+        <p class="flow-detail" role="status"></p>
+        <div class="flow-bar"><span class="flow-note"></span><button type="button" class="flow-pub">Опубликовать</button></div>
+        <div class="vika-result" hidden>
+          <h3>Что получила Вика</h3>
+          <div class="flow-chat"><div class="chat-log" aria-live="polite"></div></div>
+          <p>Теперь измени смену коллеги и опубликуй ещё раз. Проверь, придёт ли Вике новое сообщение.</p>
+        </div>
+      </div>
+    </section>
     <section>
       <h2>Календарь</h2>
       <p>Я посмотрел, как коллега подключает смены к календарю iPhone. Раньше до подключения требовалось пять шагов. Теперь достаточно нажать кнопку в боте и подтвердить подписку на iPhone.</p>
@@ -66,41 +87,6 @@
           <div class="steps-wrap"><div class="steps-stage"></div><p class="steps-count"></p></div>
         </div>
         <p class="demo-note">Пройди оба пути. В календарь попадают смены, деньги — никогда.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Один процесс с двух сторон</h2>
-      <p>У официанта и менеджера разные задачи в одном графике. Три экрана ниже связаны: что напишет Вика, увидит менеджер, а что опубликует менеджер, получит Вика.</p>
-      <h3 class="flow-h">1 · Вика просит выходные</h3>
-      <div class="demo reveal" data-demo="dayoff">
-        <div class="demo-box bot-skin">
-          <div class="chat">
-            <div class="chat-log" aria-live="polite"></div>
-            <form class="chat-form">
-              <label class="sr-only" for="dayoff-input">Ответ боту</label>
-              <input id="dayoff-input" autocomplete="off" placeholder="17, 24">
-              <button type="submit">Отправить</button>
-            </form>
-          </div>
-          <div class="chips">
-            <button type="button">17, 24</button>
-            <button type="button">18, 19, 20, 21</button>
-            <button type="button">3, 5</button>
-          </div>
-        </div>
-        <p class="demo-note">До трёх — предел, а не норма: попросила два — третий программа не добавит.</p>
-      </div>
-      <h3 class="flow-h">2 · Менеджер правит черновик</h3>
-      <div class="demo reveal" data-demo="flow">
-        <div class="demo-box bot-skin">
-          <div class="flow-site">
-            <div class="flow-bar"><b>16–30 ноября</b><span class="flow-note"></span><button type="button" class="flow-pub">Опубликовать</button></div>
-            <div class="sg flow-sheet"><div class="sg-scroll"><table class="flow-grid"></table></div><p class="sg-detail flow-detail">Нажми на время смены в строке Вики, чтобы снять её с этой смены. Затем опубликуй график.</p></div>
-          </div>
-          <h3 class="flow-h" style="margin:22px 0 10px">3 · Вика получает смены</h3>
-          <div class="chat flow-chat"><div class="chat-log" aria-live="polite"></div></div>
-        </div>
-        <p class="demo-note">Теперь измени смену коллеги и опубликуй график ещё раз. Проверь, получит ли Вика сообщение.</p>
       </div>
     </section>
     <section>
@@ -392,7 +378,7 @@
 
 </div>
 <script src="demos/schedule/schedule-grid.js?v=26"></script>
-<script src="assets/demos.js?v=35"></script>
+<script src="assets/demos.js?v=36"></script>
 <script src="analytics.js?v=24"></script>
 </body>
 </html>

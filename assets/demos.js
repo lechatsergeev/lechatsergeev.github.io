@@ -485,17 +485,15 @@
   function flowDemo(root) {
     var G = window.ScheduleGrid;
     if (!G) return;
-    var NAMES = ["Аня", "Боря", "Вика", "Гоша", "Даша", "Ева", "Женя", "Зоя", "Ира", "Костя", "Лёва"], ME = 2, LIMIT = 3;
+    var NAMES = ["Аня", "Боря", "Вика", "Гоша", "Даша", "Ева", "Женя", "Зоя", "Ира", "Костя", "Лёва"], ME = 2;
     var DAYS = []; for (var d = 16; d <= 30; d++) DAYS.push("2026-11-" + d);
     var WEEK = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
     var grid = $(root, ".flow-grid"), note = $(root, ".flow-note"), pub = $(root, ".flow-pub"), log = $(root, ".flow-chat .chat-log"), detail = $(root, ".flow-detail");
     var people, published = null;
     var need = function (iso) { var wd = new Date(iso + "T12:00:00").getDay(); return wd === 0 || wd === 5 || wd === 6 ? 6 : 5; };
-    function build(asked) {
+    function build() {
       people = NAMES.map(function (n, i) { return { name: n, me: i === ME, cells: {}, off: [], asked: [] }; });
-      var mine = asked.slice(0, LIMIT).map(function (x) { return "2026-11-" + x; }), extra = asked.slice(LIMIT).map(function (x) { return "2026-11-" + x; });
       people[0].off = ["2026-11-18", "2026-11-19"]; people[5].off = ["2026-11-16", "2026-11-17"];
-      people[ME].off = mine; people[ME].asked = extra;
       DAYS.forEach(function (iso, k) {
         var starts = need(iso) === 6 ? ["10", "10", "11", "12", "12", "14"] : ["10", "11", "12", "12", "14"];
         var free = people.map(function (p, i) { return { p: p, i: i, w: ((k + i + 1) % 4) < 2 }; })
@@ -505,7 +503,7 @@
         free.forEach(function (x, j) { x.p.cells[iso] = starts[j]; });
       });
       published = null; draw();
-      log.innerHTML = '<div class="msg hint">Чат с ботом у Вики</div>';
+      log.replaceChildren();
       pub.textContent = "Опубликовать"; pub.disabled = false;
     }
     function draw() {
@@ -526,14 +524,45 @@
       draw(); if (published !== null) pub.disabled = false;
     });
     pub.addEventListener("click", function () {
+      $(root, ".vika-result").hidden = false;
       var now = mineList().join("\n");
       if (published === null) botSay(log, "Опубликован график на 16–30 ноября.\n\nТвои смены:\n" + now, null, 400);
       else if (published !== now) botSay(log, "В графике на 16–30 ноября изменились твои смены.\n\nТвои смены:\n" + now, null, 400);
       else { var h = el("div", "msg hint", "Опубликовано снова. Смены Вики не изменились — ей бот не пишет"); log.appendChild(h); log.scrollTop = log.scrollHeight; }
+      $(root, ".vika-result h3").scrollIntoView({ block: "nearest" });
       published = now; pub.textContent = "Опубликовать изменения"; pub.disabled = true;
     });
-    document.addEventListener("dayoff", function (e) { build(e.detail || []); });
-    build([]);
+    var picker = $(root, ".vika-days"), selected = new Set();
+    DAYS.forEach(function (iso) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = Number(iso.slice(-2));
+      button.setAttribute("aria-label", G.dayName(iso));
+      button.setAttribute("aria-pressed", "false");
+      picker.appendChild(button);
+      button.onclick = function () {
+        var picking = !selected.has(iso);
+        if (picking) selected.add(iso); else selected.delete(iso);
+        button.setAttribute("aria-pressed", String(picking));
+        people[ME].off = Array.from(selected);
+        if (picking) delete people[ME].cells[iso];
+        draw();
+        pub.disabled = false;
+        detail.textContent = "";
+        $(root, ".vika-status").textContent = selected.size
+          ? "Вика попросила выходные на " + Array.from(selected).sort().map(function (d) { return Number(d.slice(-2)); }).join(", ") + " ноября."
+          : "У Вики нет пожеланий о выходных.";
+      };
+    });
+    grid.addEventListener("keydown", function (event) {
+      if (event.target.matches("td.sg-c") && ["Enter", " "].includes(event.key)) {
+        event.preventDefault();
+        var cell = event.target;
+        cell.click();
+        grid.querySelector('[data-r="' + cell.dataset.r + '"][data-day="' + cell.dataset.day + '"]').focus();
+      }
+    });
+    build();
   }
 
   /* ---------- Демо: смена после полуночи ---------- */
